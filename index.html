@@ -1,0 +1,199 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+    <meta
+      name="description"
+      content="Veridia: Echoes of the Emerald Crest — a 16-bit top-down action-adventure game built with TypeScript, Vite, HTML5 Canvas, and Web Audio."
+    />
+    <meta name="theme-color" content="#0e1511" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <title>Veridia: Echoes of the Emerald Crest</title>
+    <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
+    <link rel="apple-touch-icon" href="./icon-192.png" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <script type="module" crossorigin src="./assets/index-6EQGwQkJ.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-jmoPRCl8.css">
+  </head>
+  <body>
+    <header class="site-header">
+      <div class="brand-group">
+        <h1>Veridia</h1>
+        <span id="region-badge" class="region-badge">Verdant Village</span>
+      </div>
+      <nav aria-label="Game controls">
+        <button type="button" id="btn-install" class="nav-btn nav-btn-install" hidden>Install App</button>
+        <button type="button" id="btn-help" class="nav-btn">Quest &amp; Controls</button>
+        <button type="button" id="btn-save" class="nav-btn">Save</button>
+        <button type="button" id="btn-mute" class="nav-btn" aria-pressed="false">Audio On</button>
+        <button type="button" id="btn-fullscreen" class="nav-btn" aria-pressed="false">Fullscreen</button>
+        <button type="button" id="btn-touch" class="nav-btn" aria-pressed="false">Touch Pad</button>
+      </nav>
+    </header>
+
+    <main class="game-main">
+      <div class="play-stage">
+        <div class="cabinet-bezel">
+          <canvas
+            id="game-canvas"
+            width="320"
+            height="256"
+            tabindex="0"
+            aria-label="Veridia 16-bit action-adventure game viewport"
+          ></canvas>
+        </div>
+
+        <section id="touch-controls" class="touch-controls" aria-label="On-screen game controls" hidden>
+          <div
+            id="dpad-pad"
+            class="dpad-pad"
+            role="group"
+            aria-label="8-way sliding directional pad"
+          >
+            <div class="dpad-cross" aria-hidden="true"></div>
+            <span class="dpad-dir dpad-dir-up" aria-hidden="true">&#9650;</span>
+            <span class="dpad-dir dpad-dir-left" aria-hidden="true">&#9664;</span>
+            <span class="dpad-dir dpad-dir-right" aria-hidden="true">&#9654;</span>
+            <span class="dpad-dir dpad-dir-down" aria-hidden="true">&#9660;</span>
+            <div id="dpad-nub" class="dpad-nub" aria-hidden="true"></div>
+          </div>
+
+          <div class="action-pad" role="group" aria-label="Action buttons">
+            <button type="button" class="touch-btn act-shield" data-action="shield" aria-label="Hold shield">
+              SHD
+            </button>
+            <button type="button" class="touch-btn act-dash" data-action="dash" aria-label="Pegasus Boots dash">
+              DASH
+            </button>
+            <button type="button" class="touch-btn act-cycle" data-action="cycleItem" aria-label="Cycle equipped item">
+              NEXT
+            </button>
+            <button type="button" class="touch-btn act-b" data-action="item" aria-label="Use equipped item">
+              <span class="btn-key">X</span>
+              <span class="btn-sub">ITM</span>
+            </button>
+            <button type="button" class="touch-btn act-a" data-action="attack" aria-label="Sword attack, interact, or hold for spin">
+              <span class="btn-key">Z</span>
+              <span class="btn-sub">SWD</span>
+            </button>
+          </div>
+        </section>
+      </div>
+
+      <p class="controls-strip" aria-hidden="true">
+        <span><kbd>WASD</kbd>/<kbd>Arrows</kbd> Move</span>
+        <span><kbd>Z</kbd>/<kbd>Space</kbd> Sword &amp; Talk</span>
+        <span><kbd>X</kbd> Item</span>
+        <span><kbd>Q</kbd>/<kbd>E</kbd>/<kbd>1-6</kbd> Tool</span>
+        <span><kbd>C</kbd> Dash</span>
+        <span><kbd>Shift</kbd> Shield</span>
+        <span><kbd>M</kbd> Mute</span>
+      </p>
+    </main>
+
+    <dialog id="help-dialog" closedby="any" aria-labelledby="help-dialog-title">
+      <div class="dialog-inner">
+        <h1 id="help-dialog-title">Adventure Log &amp; Lore Codex</h1>
+
+        <section class="dialog-section">
+          <h2>Current Objective</h2>
+          <p id="objective-banner" class="objective-banner">
+            Enter the Sanctum of Roots (NW past the Fairy Spring) and claim the Crest of Roots.
+          </p>
+        </section>
+
+        <section class="dialog-section">
+          <h2>Arsenal &amp; Crests</h2>
+          <p id="quest-summary" class="quest-summary">Hearts: 3/3 · Rupees: 25 · Dungeons: 0/4 · Treasures: 0/21</p>
+          <ul id="quest-checklist" class="quest-list">
+            <li data-quest="sword">Hero's Blade</li>
+            <li data-quest="sunblade">Tempered Sunblade</li>
+            <li data-quest="master_blade">Master Emerald Blade</li>
+            <li data-quest="shield">Oak Shield</li>
+            <li data-quest="mirror_shield">Mirror Aegis</li>
+            <li data-quest="boots">Pegasus Boots</li>
+            <li data-quest="boomerang">Gale Boomerang</li>
+            <li data-quest="bombs">Bomb Bag</li>
+            <li data-quest="bow">Hero's Bow</li>
+            <li data-quest="hookshot">Hookshot</li>
+            <li data-quest="lantern">Sun Lantern</li>
+            <li data-quest="fire_rod">Fire Rod</li>
+            <li data-quest="crest_roots">Crest of Roots</li>
+            <li data-quest="crest_tides">Crest of Tides</li>
+            <li data-quest="crest_ember">Crest of Embers</li>
+            <li data-quest="citadel_clear">Malakor Defeated</li>
+          </ul>
+        </section>
+
+        <section class="dialog-section">
+          <h2>Lore Codex <span id="lore-count" class="lore-count">(0/7)</span></h2>
+          <ul id="lore-list" class="lore-list"></ul>
+        </section>
+
+        <section class="dialog-section">
+          <h2>Keyboard Controls</h2>
+          <table class="controls-table">
+            <caption class="visually-hidden">Keyboard bindings for Veridia</caption>
+            <thead>
+              <tr>
+                <th scope="col">Action</th>
+                <th scope="col">Keys</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <th scope="row">Move</th>
+                <td><kbd>Arrow Keys</kbd> or <kbd>WASD</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Sword / Talk / Open</th>
+                <td><kbd>Z</kbd>, <kbd>J</kbd>, or <kbd>Space</kbd> (Hold for Spin)</td>
+              </tr>
+              <tr>
+                <th scope="row">Use Equipped Tool</th>
+                <td><kbd>X</kbd> or <kbd>K</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Switch Tool</th>
+                <td><kbd>Q</kbd>, <kbd>E</kbd>, <kbd>Tab</kbd>, or <kbd>1</kbd>–<kbd>6</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Pegasus Dash</th>
+                <td><kbd>C</kbd> or <kbd>F</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Raise Shield</th>
+                <td>Hold <kbd>Shift</kbd> or <kbd>L</kbd></td>
+              </tr>
+              <tr>
+                <th scope="row">Mute Audio</th>
+                <td><kbd>M</kbd></td>
+              </tr>
+            </tbody>
+          </table>
+        </section>
+
+        <section class="dialog-section">
+          <h2>Audio</h2>
+          <div class="volume-row">
+            <label for="volume-slider">Master Volume</label>
+            <input id="volume-slider" type="range" min="0" max="100" value="45" />
+            <span id="volume-value" class="volume-value">45%</span>
+          </div>
+        </section>
+
+        <form method="dialog" class="dialog-actions">
+          <button type="submit" value="reset" class="dlg-btn dlg-btn-danger">Reset Save</button>
+          <button type="submit" value="intro" class="dlg-btn">Watch Intro</button>
+          <button type="submit" value="save" class="dlg-btn">Save</button>
+          <button type="submit" value="resume" class="dlg-btn dlg-btn-primary" autofocus>Resume</button>
+        </form>
+      </div>
+    </dialog>
+
+    <div id="sr-announcer" class="visually-hidden" aria-live="polite" aria-atomic="true"></div>
+
+  </body>
+</html>
